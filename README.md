@@ -10,7 +10,7 @@
 
 - **[TanStack Start](https://tanstack.com/start)** — full-stack React meta-framework with type-safe routing and server functions
 - **[TanStack Query](https://tanstack.com/query)** — server-state management, SSR-integrated with the router
-- **[Tailwind CSS v4](https://tailwindcss.com/) + [shadcn/ui](https://ui.shadcn.com/)** — utility-first styling with accessible component primitives
+- **[ui-sdk](https://ui-sdk.dev/) + [Tailwind CSS v4](https://tailwindcss.com/)** — accessible, agent-operable components with ui-sdk's default theme, and Tailwind for layout
 - **React 19** — latest React with TanStack Query and Router devtools
 - **Strict TypeScript, Oxfmt, Oxlint** — fast DX with import, package, and Tailwind class sorting
 - **[Claude Code](https://claude.ai/code) skills** — AI-assisted development with context-aware guidance
@@ -41,7 +41,8 @@ Keep local environment values in `.env.local`, which Git ignores. Add variable n
 | Framework | TanStack Start (React 19 + Vite)        |
 | Routing   | TanStack Router (type-safe, file-based) |
 | Data      | TanStack Query (SSR-integrated)         |
-| Styling   | Tailwind CSS v4 + shadcn/ui             |
+| UI        | ui-sdk (`@ui-sdk/react`) + `web.css`    |
+| Styling   | Tailwind CSS v4                         |
 | Testing   | Vitest + Testing Library                |
 | Language  | TypeScript (strict)                     |
 
@@ -50,10 +51,9 @@ Keep local environment values in `.env.local`, which Git ignores. Add variable n
 ```
 src/
   routes/                     → File-based routes (TanStack Router)
-  components/ui/              → shadcn/ui primitives (button, input, label)
   lib/
     app-provider.tsx          → App-wide provider wrapper (extension point)
-  global-styles/tailwind.css  → Theme tokens — edit this to customize your app
+  global-styles/tailwind.css  → ui-sdk theme and Tailwind setup — set `--ui-*` tokens here to customize
 ```
 
 ## Scripts
@@ -76,4 +76,4 @@ Frontend tests use Vitest, jsdom, React Testing Library, jest-dom matchers, and 
 - [TanStack Router](https://tanstack.com/router)
 - [TanStack Query](https://tanstack.com/query)
 - [Tailwind CSS v4](https://tailwindcss.com/)
-- [shadcn/ui](https://ui.shadcn.com/)
+- [ui-sdk](https://ui-sdk.dev/docs/react)

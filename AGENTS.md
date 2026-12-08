@@ -19,8 +19,17 @@ Full-stack React app using **TanStack Start** (React 19 + Vite + Nitro): type-sa
 ### Key directories
 
 - `src/routes/` — File-based routes (TanStack Router, auto-generates `routeTree.gen.ts`)
-- `src/components/ui/` — shadcn/ui primitives (Base Vega style, Lucide icons)
+- `src/global-styles/tailwind.css` — Global stylesheet: ui-sdk layer, Tailwind, ui-sdk's `web.css` theme
 - `src/lib/` — App providers and utilities
+
+### UI components
+
+Components come from [ui-sdk](https://ui-sdk.dev) (`@ui-sdk/react`), imported per entry such as `@ui-sdk/react/button`. Before writing UI, follow the `ui-sdk` skill and read `node_modules/@ui-sdk/react/docs/llms.txt`. To build a component ui-sdk doesn't ship, also search `node_modules/@ui-sdk/react/docs/core.md` by heading and read `rendering.md` beside it.
+
+- Use ui-sdk components directly. There is no local wrapper layer.
+- `web.css` supplies the look. Theme it by setting `--ui-*` tokens on `:root`. Tailwind colors such as `bg-background` and `text-muted-foreground` map onto those tokens in `tailwind.css`, so a token change reaches both.
+- Pick a button style with `data-variant="solid"` or `data-variant="destructive"`. The default is outlined.
+- Colors follow the system light or dark setting through `light-dark()`.
 
 ### Auto-generated files (do not edit)
 
