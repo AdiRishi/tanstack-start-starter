@@ -17,7 +17,7 @@
 
 ## Prerequisites
 
-- Node.js matching `.node-version`, currently `lts/Krypton`
+- Node.js matching `.node-version`, currently `26`
 - pnpm 12.3.4, pinned via `packageManager` in `package.json`
 
 ## Quick start
