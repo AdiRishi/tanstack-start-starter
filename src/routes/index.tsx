@@ -1,9 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { Button } from '@ui-sdk/react/button'
+import { Field, FieldLabel } from '@ui-sdk/react/field'
+import { Input } from '@ui-sdk/react/input'
 import { type SubmitEvent, useState } from 'react'
-
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
 
 export const Route = createFileRoute('/')({ component: App })
 
@@ -28,26 +27,21 @@ export function App() {
       <section className="space-y-2">
         <h1 className="text-2xl font-semibold">People</h1>
         <p className="text-sm text-muted-foreground">
-          Tiny TanStack Start demo — a form and a list, wired with shadcn/ui components.
+          Tiny TanStack Start demo: a form and a list, wired with ui-sdk components.
         </p>
       </section>
 
-      <form onSubmit={submitPerson} className="space-y-2 rounded-lg border bg-card p-4">
-        <Label htmlFor="person-name">Name</Label>
-        <div className="flex gap-2">
-          <Input
-            id="person-name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder="Ada Lovelace"
-          />
-          <Button type="submit" disabled={!name.trim()}>
-            Add
-          </Button>
-        </div>
+      <form onSubmit={submitPerson} className="flex items-end gap-2 border p-4">
+        <Field className="flex-1">
+          <FieldLabel>Name</FieldLabel>
+          <Input value={name} onValueChange={setName} placeholder="Ada Lovelace" />
+        </Field>
+        <Button type="submit" data-variant="solid" disabled={!name.trim()}>
+          Add
+        </Button>
       </form>
 
-      <section className="rounded-lg border bg-card p-4">
+      <section className="border p-4">
         <h2 className="mb-3 text-sm font-medium text-muted-foreground">
           People ({persons.length})
         </h2>
@@ -56,7 +50,7 @@ export function App() {
         ) : (
           <ul className="space-y-2">
             {persons.map((person) => (
-              <li key={person.id} className="rounded-md border px-3 py-2 text-sm">
+              <li key={person.id} className="border px-3 py-2 text-sm">
                 {person.name}
               </li>
             ))}
