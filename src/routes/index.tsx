@@ -4,9 +4,9 @@ import { Field, FieldLabel } from '@ui-sdk/react/field'
 import { Input } from '@ui-sdk/react/input'
 import { type SubmitEvent, useState } from 'react'
 
-export const Route = createFileRoute('/')({ component: App })
+export const Route = createFileRoute('/')({ component: People })
 
-export function App() {
+function People() {
   const [persons, setPersons] = useState<Array<{ id: string; name: string }>>([])
   const [name, setName] = useState('')
 
